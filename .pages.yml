@@ -1,0 +1,144 @@
+# Admin panel for the Sneaky site (Pages CMS, https://app.pagescms.org)
+media:
+  - name: videos
+    label: Videos
+    input: media/videos
+    output: /media/videos
+    extensions: [mp4, mov, m4v]
+    rename: safe
+  - name: images
+    label: Images
+    input: media/uploads
+    output: /media/uploads
+    categories: [image]
+    rename: safe
+
+content:
+  - name: videos
+    label: Videos
+    type: file
+    path: content/videos.json
+    fields:
+      - name: videos
+        label: Videos
+        description: Every video on the site. Add one, upload the file, and save. The site makes the preview and still frame by itself within a few minutes.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '#{position} · {category} · {video}'
+        fields:
+          - name: video
+            label: Video file
+            description: Vertical (9:16) MP4 or MOV, ideally 1080p or smaller and under 90 MB.
+            type: file
+            required: true
+            options:
+              media: videos
+          - name: category
+            label: Category
+            description: Used by the filter buttons on the Work page. Leave empty if it doesn't fit one.
+            type: select
+            options:
+              values: [Sponsored, UGC, Edit, Growth]
+          - name: position
+            label: Position
+            description: 1 shows first, 2 second, and so on. The Reel number on the site follows this order.
+            type: number
+          - name: onWall
+            label: Show on the landing wall
+            description: On = this video also appears in the moving wall at the top of the home page.
+            type: boolean
+            default: true
+          - name: hidden
+            label: Hide from the site
+            description: On = keep the video saved but don't show it anywhere.
+            type: boolean
+            default: false
+
+  - name: site
+    label: Site settings
+    type: file
+    path: content/site.json
+    fields:
+      - name: available
+        label: Show "Available for brand deals"
+        type: boolean
+      - name: availableText
+        label: Availability text
+        type: string
+      - name: bestReel
+        label: Best Reel views
+        description: Shown with a count-up, e.g. 1.7M
+        type: string
+        required: true
+      - name: totalViews
+        label: Total views
+        description: e.g. 8M+
+        type: string
+        required: true
+      - name: brands
+        label: Brands I've worked with
+        description: The first one is shown by name on the home page. Upload a square logo for each.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Brand name
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            options:
+              media: images
+      - name: whatsapp
+        label: WhatsApp number
+        description: Country code + number, digits only, e.g. 8801880873456
+        type: string
+        required: true
+        pattern:
+          regex: '^[0-9]{8,15}$'
+          message: Digits only, with the country code (e.g. 8801880873456)
+      - name: email
+        label: Email
+        type: string
+        required: true
+      - name: formAccessKey
+        label: Contact form key (Web3Forms)
+        description: Paste the access key from web3forms.com so form messages land in your inbox. Leave empty and the form opens the visitor's email app instead.
+        type: string
+      - name: role
+        label: Role line
+        type: string
+      - name: city
+        label: City
+        type: string
+      - name: country
+        label: Country
+        type: string
+      - name: experienceYears
+        label: Years of experience
+        type: number
+      - name: languages
+        label: Languages
+        type: string
+      - name: focus
+        label: Focus
+        type: string
+      - name: focusNote
+        label: Focus note
+        type: string
+      - name: photo
+        label: About photo
+        description: Portrait photo for the ID card in the About section.
+        type: image
+        options:
+          media: images
+      - name: name
+        label: Name
+        type: string
+        hidden: true

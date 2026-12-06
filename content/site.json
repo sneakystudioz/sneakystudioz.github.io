@@ -1,0 +1,24 @@
+{
+  "name": "Sneaky",
+  "role": "Creator · Editor",
+  "available": true,
+  "availableText": "Available for brand deals",
+  "whatsapp": "8801880873456",
+  "email": "myschool070@gmail.com",
+  "formAccessKey": "",
+  "city": "Dhaka",
+  "country": "Bangladesh",
+  "bestReel": "1.7M",
+  "totalViews": "8M+",
+  "experienceYears": 4,
+  "languages": "Bangla · English",
+  "focus": "Short-form",
+  "focusNote": "Clipping, Reels & more, shaped to each brief",
+  "photo": "/media/about/sneaky.jpg",
+  "brands": [
+    {
+      "name": "The No Outsiders",
+      "logo": "/media/brands/the-no-outsiders.png"
+    }
+  ]
+}
